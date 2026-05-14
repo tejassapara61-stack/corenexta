@@ -1,0 +1,83 @@
+/* ── Integration Wall ── */
+.integrations {
+    padding: var(--section-py) 0;
+    background: var(--color-bg-white);
+    overflow: hidden;
+}
+
+.integrations__header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.integrations__marquee {
+    position: relative;
+    width: 100%;
+}
+
+.integrations__marquee::before,
+.integrations__marquee::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.integrations__marquee::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--color-bg-white), transparent);
+}
+
+.integrations__marquee::after {
+    right: 0;
+    background: linear-gradient(-90deg, var(--color-bg-white), transparent);
+}
+
+.marquee__track {
+    display: flex;
+    gap: 1.5rem;
+    animation: marquee-scroll 30s linear infinite;
+    width: max-content;
+}
+
+@keyframes marquee-scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.integration__item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: var(--color-bg-off);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.65rem;
+    white-space: nowrap;
+    transition: all var(--transition-base);
+    flex-shrink: 0;
+}
+
+.integration__item:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md), var(--shadow-glow);
+    transform: translateY(-2px);
+}
+
+.integration__icon {
+    font-size: 1.35rem;
+}
+
+.integration__name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-heading);
+}

@@ -1,0 +1,255 @@
+/* ================================================
+   Ultra-Premium $10M SaaS Candidate Card
+   ================================================ */
+
+.saas-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    margin-bottom: 1.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Horizontal Layout for Desktop */
+@media (min-width: 1024px) {
+    .saas-card {
+        flex-direction: row;
+        align-items: stretch;
+    }
+}
+
+.saas-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(79, 70, 229, 0.08);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+/* --- Left Side: Content --- */
+.saas-content {
+    flex: 1;
+    padding: 24px 32px;
+}
+
+.saas-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.saas-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+}
+
+.saas-role {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Animated Pulse Status */
+.saas-status-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f8fafc;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 8px;
+}
+
+.saas-pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: pulse-animation 2s infinite;
+}
+
+@keyframes pulse-animation {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Skills with Subtle Glow */
+.saas-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.saas-skill-pill {
+    background: linear-gradient(135deg, #eff6ff, #e0e7ff);
+    color: #4f46e5;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1px solid #c7d2fe;
+    box-shadow: 0 2px 10px rgba(79, 70, 229, 0.05);
+    transition: all 0.2s;
+}
+
+.saas-skill-pill:hover {
+    background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+}
+
+/* AI Analysis Highlights */
+.saas-ai-box {
+    background: linear-gradient(to right, #fcfaff, #f5f3ff);
+    border-left: 4px solid #8b5cf6;
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+}
+
+.saas-ai-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #7c3aed;
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+}
+
+.saas-ai-text {
+    font-size: 0.875rem;
+    color: #334155;
+    line-height: 1.6;
+    font-style: italic;
+    margin: 0;
+}
+
+/* Official LinkedIn Button */
+.saas-linkedin {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #0A66C2;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: rgba(10, 102, 194, 0.05);
+}
+
+.saas-linkedin:hover {
+    background: rgba(10, 102, 194, 0.1);
+    transform: scale(1.02);
+}
+
+/* --- Right Side: Actions --- */
+.saas-actions {
+    background: #f8fafc;
+    border-left: 1px solid #f1f5f9;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    min-width: 260px;
+}
+
+/* Match Score Ring inside Actions */
+.saas-score-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.saas-score-badge {
+    background: #10b981;
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.saas-score-num {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1;
+}
+
+.saas-score-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+
+/* Gradient Action Buttons */
+.saas-btn-primary {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    transition: all 0.2s ease;
+}
+
+.saas-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+}
+
+.saas-btn-reject {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.saas-btn-reject:hover {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fca5a5;
+}

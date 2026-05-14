@@ -1,0 +1,90 @@
+/* ── How It Works ── */
+.how-it-works {
+    padding: var(--section-py) 0;
+    background: var(--color-bg-white);
+}
+
+.how-it-works__header {
+    text-align: center;
+    margin-bottom: 4.5rem;
+}
+
+.how-it-works__steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    position: relative;
+}
+
+.step {
+    text-align: center;
+    position: relative;
+    padding: 2rem 1.5rem;
+}
+
+.step__icon-wrap {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--step-color) 10%, white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+    color: var(--step-color);
+    transition: all var(--transition-base);
+}
+
+.step:hover .step__icon-wrap {
+    background: color-mix(in srgb, var(--step-color) 18%, white);
+    transform: scale(1.08);
+}
+
+.step__number {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.35rem;
+}
+
+.step__title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-heading);
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.02em;
+}
+
+.step__subtitle {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 0.85rem;
+}
+
+.step__desc {
+    font-size: var(--fs-small);
+    color: var(--color-body);
+    line-height: 1.75;
+}
+
+/* Connector Arrow */
+.step__connector {
+    position: absolute;
+    right: -30px;
+    top: 52px;
+    transform: translateX(50%);
+    z-index: 2;
+    color: var(--color-muted);
+}
+
+@media (max-width: 900px) {
+    .how-it-works__steps {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .step__connector {
+        display: none;
+    }
+}

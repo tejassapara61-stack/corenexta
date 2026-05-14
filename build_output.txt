@@ -1,0 +1,29 @@
+
+> corenextaaa@0.0.0 build
+> vite build
+
+[36mvite v7.3.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32mΓ£ô[39m 2215 modules transformed.
+Γ£ù Build failed in 9.61s
+error during build:
+src/components/CoreNexaLanding.jsx (9:2): "Linkedin" is not exported by "node_modules/lucide-react/dist/esm/lucide-react.js", imported by "src/components/CoreNexaLanding.jsx".
+file: D:/corenextaaa/src/components/CoreNexaLanding.jsx:9:2
+
+ 7:   Users, Clock, CheckCircle2, Mail, Phone, MapPin,
+ 8:   Globe, Terminal, Fingerprint, Activity, Sun, Moon,
+ 9:   Linkedin, Twitter, Quote
+      ^
+10: } from 'lucide-react';
+11: import './CoreNexaLanding.css';
+
+    at getRollupError (file:///D:/corenextaaa/node_modules/rollup/dist/es/shared/parseAst.js:402:41)
+    at error (file:///D:/corenextaaa/node_modules/rollup/dist/es/shared/parseAst.js:398:42)
+    at Module.error (file:///D:/corenextaaa/node_modules/rollup/dist/es/shared/node-entry.js:17040:16)
+    at Module.traceVariable (file:///D:/corenextaaa/node_modules/rollup/dist/es/shared/node-entry.js:17452:29)
+    at ModuleScope.findVariable (file:///D:/corenextaaa/node_modules/rollup/dist/es/shared/node-entry.js:15070:39)
+    at FunctionScope.findVariable (file:///D:/corenextaaa/node_modules/rollup/dist/es/shared/node-entry.js:5673:38)
+    at FunctionBodyScope.findVariable (file:///D:/corenextaaa/node_modules/rollup/dist/es/shared/node-entry.js:5673:38)
+    at Identifier.bind (file:///D:/corenextaaa/node_modules/rollup/dist/es/shared/node-entry.js:5447:40)
+    at CallExpression.bind (file:///D:/corenextaaa/node_modules/rollup/dist/es/shared/node-entry.js:2825:28)
+    at CallExpression.bind (file:///D:/corenextaaa/node_modules/rollup/dist/es/shared/node-entry.js:12179:15)

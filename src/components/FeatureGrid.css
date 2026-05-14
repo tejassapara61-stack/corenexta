@@ -1,0 +1,92 @@
+/* ── Feature Grid ── */
+.features {
+    padding: var(--section-py) 0;
+    background: var(--color-bg-off);
+}
+
+.features__header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.features__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+}
+
+.feature-card {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 2.25rem;
+    transition: all var(--transition-slow);
+    position: relative;
+}
+
+.feature-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+    border-color: transparent;
+}
+
+.feature-card__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-off);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    transition: background var(--transition-base);
+}
+
+.feature-card:hover .feature-card__icon {
+    background: var(--color-primary-light);
+}
+
+.feature-card__tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.feature-card__title {
+    font-size: var(--fs-card-title);
+    font-weight: 800;
+    color: var(--color-heading);
+    margin-bottom: 0.65rem;
+    letter-spacing: -0.02em;
+}
+
+.feature-card__desc {
+    font-size: var(--fs-small);
+    color: var(--color-body);
+    line-height: 1.75;
+    margin-bottom: 1.25rem;
+}
+
+.feature-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    transition: gap var(--transition-base);
+}
+
+.feature-card__link:hover {
+    gap: 0.65rem;
+}
+
+@media (max-width: 768px) {
+    .features__grid {
+        grid-template-columns: 1fr;
+    }
+}

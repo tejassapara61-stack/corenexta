@@ -1,0 +1,423 @@
+/* ================================================
+   CoreNexa — CRM Dashboard
+   ================================================ */
+
+/* Stats */
+.crm__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.15rem;
+    margin-bottom: 1.5rem;
+}
+
+.crm__stat-card {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 1.35rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: all var(--transition-base);
+}
+
+.crm__stat-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.crm__stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.crm__stat-label {
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: var(--color-body);
+    margin-bottom: 0.1rem;
+}
+
+.crm__stat-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--color-heading);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 0.2rem;
+}
+
+.crm__stat-change {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.1rem 0.45rem;
+    border-radius: var(--radius-full);
+}
+
+.crm__stat-change.positive {
+    color: #22C55E;
+    background: #F0FDF4;
+}
+
+/* ── Section Header ── */
+.crm__section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.crm__section-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-heading);
+}
+
+.crm__section-subtitle {
+    font-size: 0.72rem;
+    color: var(--color-muted);
+    margin-top: 0.1rem;
+}
+
+.crm__kanban-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* ── Kanban ── */
+.crm__kanban-section {
+    margin-bottom: 1.5rem;
+}
+
+.crm__kanban {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.crm__kanban-col {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 1rem;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.crm__col-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.crm__col-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.crm__col-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    flex: 1;
+}
+
+.crm__col-count {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--color-muted);
+    background: var(--color-bg-off);
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-full);
+}
+
+.crm__col-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    flex: 1;
+}
+
+/* ── Kanban Card ── */
+.crm__card {
+    background: var(--color-bg-off);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 0.85rem;
+    cursor: grab;
+    transition: all var(--transition-base);
+}
+
+.crm__card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: rgba(79, 70, 229, 0.25);
+    transform: translateY(-1px);
+}
+
+.crm__card.dragging {
+    opacity: 0.5;
+    transform: rotate(2deg);
+}
+
+.crm__card:active {
+    cursor: grabbing;
+}
+
+.crm__card-top {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.55rem;
+}
+
+.crm__card-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 0.55rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.crm__card-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-heading);
+}
+
+.crm__card-company {
+    font-size: 0.68rem;
+    color: var(--color-muted);
+}
+
+.crm__card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+}
+
+.crm__card-agent {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--color-body);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.crm__card-score {
+    font-size: 0.72rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.crm__card-deal {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #22C55E;
+}
+
+.crm__card-status {
+    display: inline-block;
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 0.12rem 0.45rem;
+    border-radius: var(--radius-full);
+    margin-bottom: 0.3rem;
+}
+
+.crm__card-status--replied {
+    background: #DCFCE7;
+    color: #16A34A;
+}
+
+.crm__card-status--sent {
+    background: #EEF2FF;
+    color: #4F46E5;
+}
+
+.crm__card-status--viewed {
+    background: #FFFBEB;
+    color: #D97706;
+}
+
+.crm__card-note {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--color-body);
+    margin-bottom: 0.3rem;
+}
+
+.crm__card-time {
+    font-size: 0.6rem;
+    color: var(--color-muted);
+    text-align: right;
+}
+
+/* ── Live Feed ── */
+.crm__feed-card {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+}
+
+.crm__feed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.35rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-dark-bg);
+}
+
+.crm__feed-header .crm__section-title {
+    color: #fff;
+    font-size: 0.85rem;
+}
+
+.crm__feed-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.crm__feed-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22C55E;
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.crm__feed-badge {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-full);
+}
+
+.crm__feed-body {
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.crm__feed-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 1.35rem;
+    border-bottom: 1px solid var(--color-border);
+    transition: background var(--transition-fast);
+    font-size: 0.8rem;
+}
+
+.crm__feed-row:last-child {
+    border-bottom: none;
+}
+
+.crm__feed-row:hover {
+    background: rgba(79, 70, 229, 0.02);
+}
+
+.crm__feed-time {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    min-width: 52px;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.crm__feed-icon {
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.crm__feed-text {
+    flex: 1;
+    color: var(--color-heading);
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.crm__feed-type {
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+}
+
+.crm__feed-type--outreach {
+    background: #DCFCE7;
+    color: #16A34A;
+}
+
+.crm__feed-type--scrape {
+    background: #F3E8FF;
+    color: #9333EA;
+}
+
+.crm__feed-type--schedule {
+    background: #E0F2FE;
+    color: #0284C7;
+}
+
+.crm__feed-type--qualify {
+    background: #EEF2FF;
+    color: #4F46E5;
+}
+
+.crm__feed-type--sync {
+    background: #FFF7ED;
+    color: #EA580C;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+    .crm__stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .crm__kanban {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .crm__stats {
+        grid-template-columns: 1fr;
+    }
+
+    .crm__kanban {
+        grid-template-columns: 1fr;
+    }
+
+    .crm__feed-text {
+        font-size: 0.72rem;
+    }
+}

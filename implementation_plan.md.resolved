@@ -1,0 +1,74 @@
+# Refactor Login to Two-Step Email + Phone OTP Flow
+
+Replace the current separate Email/Phone sign-in panels with a sequential two-step flow: user enters email → app looks up associated phone in the `employees` table → sends OTP → user verifies OTP.
+
+## User Review Required
+
+> [!IMPORTANT]
+> This plan queries the `employees` table in Supabase to look up the phone number by email. **Please confirm:**
+> 1. Is the table called `employees`, or a different name (e.g., `profiles`, `users`)?
+> 2. What are the column names for email and phone? (e.g., `email` / `phone`, `work_email` / `mobile`, etc.)
+> 3. Does the table have Row Level Security (RLS)? The anon key needs `.select()` access on this table during unauthenticated login.
+
+## Proposed Changes
+
+### AuthPage Component
+
+#### [MODIFY] [AuthPage.jsx](file:///d:/corenextaaa/src/components/AuthPage.jsx)
+
+**State overhaul — replace `loginMethod` / dual panels with a stepped flow:**
+- Remove `loginMethod` state and the `Email | Phone` method toggle
+- Add `step` state: `'identify'` → `'security'` → `'verify'`
+- Add `isVerifying` boolean state (separate from `loading`)
+- Add `employeePhone` to store the phone fetched from Supabase
+- Add `employeeName` to display a greeting after lookup
+
+**Step 1 — Identify (email input):**
+- Single email field with floating label
+- reCAPTCHA widget below
+- "Continue" button (captcha-gated)
+- On submit: query `supabase.from('employees').select('phone, name').eq('email', form.email).single()`
+- If found → store phone, advance to Step 2, auto-trigger `signInWithOtp({ phone })`
+- If not found → show "No account found for this email" toast
+
+**Step 2 — Security (OTP sent, show 6-box input):**
+- Show a confirmation message: "OTP sent to +91 ●●●●●●XX" (masked phone)
+- 6-box OTP input (existing code, reused)
+- "Verify" button with `isVerifying` state
+- 30-second resend timer
+
+**Verify button behavior:**
+- Button disabled while `isVerifying` is true
+- Shows spinner + "Verifying…" text during request
+- Uses `try/catch/finally` with `isVerifying = false` in `finally`
+- 30-second timeout via `AbortController`-style pattern: if no response in 30s, reject and show "Attempt Timed Out" error toast, reset to Step 2
+
+**Preserved flows:**
+- Sign Up toggle / Create Account form (email + password, unchanged)
+- Google OAuth button
+- reCAPTCHA integration
+
+---
+
+#### [MODIFY] [AuthPage.css](file:///d:/corenextaaa/src/components/AuthPage.css)
+
+- Add step indicator styles (`.auth__steps`, `.auth__step`, `.auth__step--active`, `.auth__step--done`)
+- Add `.auth__masked-phone` style for the masked phone display
+- Add `.auth__back-btn` for navigating back to Step 1
+- Remove `.auth__method-toggle` / `.auth__method-btn` styles (no longer used)
+- All existing panel transition, OTP, toast, country-dropdown styles preserved
+
+## Verification Plan
+
+### Browser Testing
+1. Run `npm run dev` in `d:\corenextaaa`
+2. Open `http://localhost:5173/login`
+3. Verify Step 1 (email input + reCAPTCHA + Continue button) renders
+4. Verify "Create Account" toggle still shows the sign-up form
+5. Verify visual transitions between steps
+6. Take screenshots of each step state
+
+### Manual Verification (by user)
+- **Test with a real email** from the `employees` table to confirm the phone lookup works and OTP is sent
+- **Test with a non-existent email** to confirm the "No account found" error toast appears
+- **Test OTP verification timeout** by waiting 30s without entering an OTP

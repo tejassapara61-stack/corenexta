@@ -1,0 +1,400 @@
+/* ================================================
+   CoreNexa — Marketing Dashboard
+   ================================================ */
+
+/* Metrics */
+.mkt__metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.15rem;
+    margin-bottom: 1.5rem;
+}
+
+.mkt__metric-card {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 1.35rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: all var(--transition-base);
+}
+
+.mkt__metric-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.mkt__metric-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.mkt__metric-label {
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: var(--color-body);
+    margin-bottom: 0.1rem;
+}
+
+.mkt__metric-value {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--color-heading);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 0.2rem;
+}
+
+.mkt__metric-change {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.1rem 0.45rem;
+    border-radius: var(--radius-full);
+}
+
+.mkt__metric-change.positive {
+    color: #22C55E;
+    background: #F0FDF4;
+}
+
+/* ── Body Grid ── */
+.mkt__body {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.25rem;
+}
+
+/* Shared Card Header */
+.mkt__card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1.15rem 1.35rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.mkt__card-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-heading);
+}
+
+.mkt__card-subtitle {
+    font-size: 0.7rem;
+    color: var(--color-muted);
+    margin-top: 0.1rem;
+}
+
+/* ── AI Content Studio ── */
+.mkt__studio-card {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+}
+
+.mkt__powered {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+
+.mkt__powered-badge {
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-full);
+    border: 1px solid;
+    white-space: nowrap;
+}
+
+.mkt__studio-input {
+    padding: 1.15rem 1.35rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.mkt__studio-input textarea {
+    width: 100%;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 0.9rem;
+    font-family: var(--font-family);
+    font-size: 0.82rem;
+    color: var(--color-heading);
+    outline: none;
+    resize: vertical;
+    min-height: 72px;
+    line-height: 1.55;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.mkt__studio-input textarea::placeholder {
+    color: var(--color-muted);
+}
+
+.mkt__studio-input textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-glow);
+}
+
+.mkt__studio-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.75rem;
+}
+
+.mkt__studio-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.7rem;
+    color: var(--color-muted);
+}
+
+.mkt__studio-actions .btn {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* Preview Cards */
+.mkt__previews {
+    padding: 1.15rem 1.35rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+}
+
+.mkt__preview-card {
+    background: var(--color-bg-off);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 0.85rem;
+    transition: all var(--transition-base);
+}
+
+.mkt__preview-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: rgba(79, 70, 229, 0.2);
+}
+
+.mkt__preview-header {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.65rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.mkt__preview-icon {
+    font-size: 1rem;
+}
+
+.mkt__preview-platform {
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex: 1;
+}
+
+.mkt__preview-actions {
+    display: flex;
+    gap: 0.2rem;
+}
+
+.mkt__preview-btn {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    color: var(--color-muted);
+    transition: all var(--transition-fast);
+}
+
+.mkt__preview-btn:hover {
+    background: var(--color-bg-white);
+    color: var(--color-heading);
+}
+
+.mkt__preview-text {
+    font-size: 0.72rem;
+    line-height: 1.65;
+    color: var(--color-body);
+    white-space: pre-line;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+/* ── Broadcast Scheduler ── */
+.mkt__broadcast-card {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.mkt__broadcast-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.mkt__broadcast-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem 1.35rem;
+    border-bottom: 1px solid var(--color-border);
+    transition: background var(--transition-fast);
+}
+
+.mkt__broadcast-row:last-child {
+    border-bottom: none;
+}
+
+.mkt__broadcast-row:hover {
+    background: rgba(79, 70, 229, 0.02);
+}
+
+.mkt__broadcast-row--paused {
+    opacity: 0.55;
+}
+
+.mkt__broadcast-time {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-heading);
+    min-width: 85px;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.mkt__broadcast-time svg {
+    color: var(--color-muted);
+}
+
+.mkt__broadcast-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.mkt__broadcast-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-heading);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mkt__broadcast-agent {
+    font-size: 0.68rem;
+    color: var(--color-muted);
+    margin-top: 0.05rem;
+}
+
+.mkt__broadcast-status {
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 0.15rem 0.55rem;
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.mkt__broadcast-status--scheduled {
+    background: #DCFCE7;
+    color: #16A34A;
+}
+
+.mkt__broadcast-status--paused {
+    background: #FEF3C7;
+    color: #D97706;
+}
+
+/* Toggle Switch */
+.mkt__toggle {
+    position: relative;
+    display: inline-block;
+    width: 38px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.mkt__toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.mkt__toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: #CBD5E1;
+    border-radius: 999px;
+    transition: all 0.25s ease;
+}
+
+.mkt__toggle-slider::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    transition: transform 0.25s ease;
+}
+
+.mkt__toggle input:checked+.mkt__toggle-slider {
+    background: #4F46E5;
+}
+
+.mkt__toggle input:checked+.mkt__toggle-slider::before {
+    transform: translateX(18px);
+}
+
+.mkt__toggle input:focus-visible+.mkt__toggle-slider {
+    box-shadow: 0 0 0 3px var(--color-primary-glow);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+    .mkt__metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mkt__body {
+        grid-template-columns: 1fr;
+    }
+
+    .mkt__previews {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .mkt__metrics {
+        grid-template-columns: 1fr;
+    }
+}

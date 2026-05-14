@@ -1,0 +1,409 @@
+/* ================================================
+   CoreNexa — AI Employee Helpdesk (FAQ Bot)
+   ================================================ */
+
+/* ── Header ── */
+.faq__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+    gap: 1.5rem;
+}
+
+.faq__title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--color-heading);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.3rem;
+}
+
+.faq__subtitle {
+    font-size: 0.82rem;
+    color: var(--color-muted);
+    max-width: 480px;
+}
+
+.faq__head-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.85rem;
+    background: #F0FDF4;
+    color: #16A34A;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 100px;
+    border: 1px solid #BBF7D0;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.faq__live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22C55E;
+    animation: faq-pulse 2s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+@keyframes faq-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+    }
+
+    50% {
+        opacity: 0.7;
+        box-shadow: 0 0 0 4px rgba(34, 197, 94, 0);
+    }
+}
+
+/* ── Stats ── */
+.faq__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.15rem;
+    margin-bottom: 1.5rem;
+}
+
+.faq__stat {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 1.35rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.2s ease;
+}
+
+.faq__stat:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+
+.faq__stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.faq__stat-val {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--color-heading);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.faq__stat-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    margin-top: 0.1rem;
+}
+
+/* ── Query Log Table ── */
+.faq__table-card {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+}
+
+.faq__table-head {
+    display: flex;
+    align-items: center;
+    padding: 1.15rem 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.faq__table-head-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.faq__table-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-md);
+    background: var(--color-primary-glow, #EEF2FF);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.faq__table-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--color-heading);
+}
+
+.faq__table-sub {
+    font-size: 0.7rem;
+    color: var(--color-muted);
+}
+
+.faq__table-wrap {
+    overflow-x: auto;
+}
+
+.faq__table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.faq__table thead th {
+    text-align: left;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-muted);
+    padding: 0.75rem 1.25rem;
+    background: var(--color-bg-off);
+    border-bottom: 1px solid var(--color-border);
+    white-space: nowrap;
+}
+
+.faq__table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.faq__table tbody tr:hover,
+.faq__row--active {
+    background: rgba(79, 70, 229, 0.02);
+}
+
+.faq__table tbody td {
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.82rem;
+    vertical-align: middle;
+}
+
+.faq__table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.faq__time {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.faq__emp {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+}
+
+.faq__emp-name {
+    font-weight: 600;
+    color: var(--color-heading);
+    white-space: nowrap;
+}
+
+.faq__emp-dept {
+    font-size: 0.68rem;
+    color: var(--color-muted);
+}
+
+.faq__query {
+    font-size: 0.82rem;
+    color: var(--color-body, #475569);
+    line-height: 1.45;
+    max-width: 320px;
+    display: block;
+}
+
+/* Status badges */
+.faq__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.22rem 0.6rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    border-radius: 100px;
+    white-space: nowrap;
+}
+
+.faq__badge--resolved {
+    background: #F0FDF4;
+    color: #16A34A;
+}
+
+.faq__badge--escalated {
+    background: #FFFBEB;
+    color: #D97706;
+}
+
+/* Action buttons */
+.faq__action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.75rem;
+    font-family: var(--font-family);
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    border: none;
+}
+
+.faq__action-btn--primary {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.faq__action-btn--primary:hover {
+    background: var(--color-primary-hover);
+    box-shadow: 0 3px 12px rgba(79, 70, 229, 0.3);
+    transform: translateY(-1px);
+}
+
+.faq__action-btn--ghost {
+    background: transparent;
+    color: var(--color-muted);
+    border: 1.5px solid var(--color-border);
+}
+
+.faq__action-btn--ghost:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background: var(--color-primary-glow, #EEF2FF);
+}
+
+/* ── Chat Preview ── */
+.faq__chat-preview {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    animation: faq-slide-in 0.25s ease;
+}
+
+@keyframes faq-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.faq__chat-preview-head {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.85rem 1.25rem;
+    background: var(--color-bg-off);
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-heading);
+}
+
+.faq__chat-preview-head svg:first-child {
+    color: var(--color-primary);
+}
+
+.faq__chat-close {
+    margin-left: auto;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm, 6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--color-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.faq__chat-close:hover {
+    background: var(--color-border);
+    color: var(--color-heading);
+}
+
+.faq__chat-preview-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.faq__chat-msg {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-width: 80%;
+}
+
+.faq__chat-msg--user {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.faq__chat-speaker {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--color-muted);
+}
+
+.faq__chat-msg p {
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+.faq__chat-msg--user p {
+    background: var(--color-primary);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.faq__chat-msg--ai p {
+    background: var(--color-bg-off);
+    border: 1px solid var(--color-border);
+    color: var(--color-heading);
+    border-bottom-left-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1000px) {
+    .faq__stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .faq__head {
+        flex-direction: column;
+    }
+}

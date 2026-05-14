@@ -1,0 +1,53 @@
+# Walkthrough: Supabase → Firebase Migration
+
+## Summary
+Completely removed Supabase from CoreNexa and replaced with Firebase Auth + Firestore. Two clean auth flows: **Sign In** (Google + Email/Password) and **Create Account** (Full Name, Email, Department, Password).
+
+## Files Changed
+
+| File | Action | Purpose |
+|------|--------|---------|
+| [firebase.js](file:///d:/corenextaaa/src/lib/firebase.js) | **NEW** | Firebase App, Auth, Firestore, GoogleAuthProvider init |
+| [supabaseClient.js](file:///d:/corenextaaa/src/supabaseClient.js) | **DELETED** | Removed Supabase client |
+| [AuthContext.jsx](file:///d:/corenextaaa/src/context/AuthContext.jsx) | **REWRITTEN** | `onAuthStateChanged` + [ensureUserDocument](file:///d:/corenextaaa/src/context/AuthContext.jsx#33-55) (exported, with overrides) |
+| [AuthPage.jsx](file:///d:/corenextaaa/src/components/AuthPage.jsx) | **REWRITTEN** | Sign In + Create Account with Google & Email/Password |
+| [AuthPage.css](file:///d:/corenextaaa/src/components/AuthPage.css) | **MODIFIED** | Added toggle icon & badge styles |
+| [ProtectedRoute.jsx](file:///d:/corenextaaa/src/components/ProtectedRoute.jsx) | **MODIFIED** | Comment: Supabase → Firebase |
+| [IntegrationWall.jsx](file:///d:/corenextaaa/src/components/IntegrationWall.jsx) | **MODIFIED** | Marquee: Supabase → Firebase |
+| [.env](file:///d:/corenextaaa/.env) / [.env.local](file:///d:/corenextaaa/.env.local) | **REPLACED** | Firebase env var placeholders |
+| [package.json](file:///d:/corenextaaa/package.json) | **MODIFIED** | Removed `@supabase/supabase-js`, added `firebase` |
+
+## Auth Architecture
+
+```mermaid
+graph TD
+    A["AuthPage.jsx"] -->|signInWithPopup| B["Google Auth"]
+    A -->|signInWithEmailAndPassword| C["Email Sign In"]
+    A -->|createUserWithEmailAndPassword| D["Email Sign Up"]
+    B --> E["onAuthStateChanged"]
+    C --> E
+    D -->|"ensureUserDocument(user, {fullName, dept})"| F["Firestore users collection"]
+    E --> G["AuthContext → setProfile"]
+    F --> G
+```
+
+## Firestore `users` Document Schema
+```json
+{
+  "uid": "firebase-uid",
+  "email": "user@example.com",
+  "fullName": "John Doe",
+  "role": "Employee",
+  "department": "Finance",
+  "createdAt": "2026-03-01T..."
+}
+```
+
+## Build Verification
+```
+✓ npm run build — Exit code 0, zero errors
+✓ 97 modules transformed, built in ~8s
+```
+
+> [!IMPORTANT]
+> Paste your Firebase credentials into [.env.local](file:///d:/corenextaaa/.env.local) before running `npm run dev`.

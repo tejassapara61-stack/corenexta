@@ -1,0 +1,1009 @@
+/* ================================================
+   CoreNexa - AI Interviews Portal
+   Theme-aware Glassmorphism Styles
+   ================================================ */
+
+.aip-wrapper .dash__content {
+  background: var(--bg-main) !important;
+  min-height: 100vh;
+}
+
+.aip-wrapper .dash__header {
+  background: color-mix(in srgb, var(--bg-main) 85%, transparent) !important;
+  backdrop-filter: blur(16px);
+  border-bottom-color: color-mix(in srgb, var(--text-primary) 10%, transparent) !important;
+}
+
+.aip-wrapper .dash__breadcrumb,
+.aip-wrapper .dash__header-user-name {
+  color: color-mix(in srgb, var(--text-primary) 85%, transparent) !important;
+}
+
+.aip-wrapper .dash__search {
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent) !important;
+  border-color: color-mix(in srgb, var(--text-primary) 15%, transparent) !important;
+}
+
+.aip-wrapper .dash__search input {
+  color: var(--text-primary) !important;
+}
+
+.aip-wrapper .dash__search input::placeholder {
+  color: color-mix(in srgb, var(--text-secondary) 65%, transparent) !important;
+}
+
+.aip-wrapper .dash__notif {
+  color: color-mix(in srgb, var(--text-secondary) 75%, transparent) !important;
+}
+
+.aip {
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.aip__breadcrumb-sep {
+  color: color-mix(in srgb, var(--text-secondary) 60%, transparent);
+  margin: 0 0.35rem;
+}
+
+.aip__breadcrumb-current {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.aip__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.aip__header-left h1 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.aip__header-left p {
+  font-size: 0.82rem;
+  color: color-mix(in srgb, var(--text-secondary) 85%, transparent);
+}
+
+.aip__autofill-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1rem;
+  background: color-mix(in srgb, var(--bg-surface) 92%, var(--accent-glow) 8%);
+  border: 1px solid color-mix(in srgb, var(--accent-glow) 28%, transparent);
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  font-size: 0.78rem;
+}
+
+.aip__autofill-banner strong {
+  color: color-mix(in srgb, var(--text-primary) 95%, var(--accent-glow) 5%);
+  font-weight: 700;
+}
+
+.aip__autofill-dismiss {
+  margin-left: auto;
+  background: color-mix(in srgb, var(--bg-surface) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 15%, transparent);
+  border-radius: 6px;
+  color: color-mix(in srgb, var(--text-secondary) 88%, transparent);
+  padding: 0.2rem 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.aip__autofill-dismiss:hover {
+  background: color-mix(in srgb, var(--bg-surface) 72%, transparent);
+  color: var(--text-primary);
+}
+
+.aip__notice {
+  margin-bottom: 1rem;
+  border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent);
+  border-radius: 12px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.78rem;
+}
+
+.aip__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--accent-glow);
+  color: var(--bg-main);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent-glow) 45%, transparent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.aip__cta:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--accent-glow) 60%, transparent);
+}
+
+.aip__cta:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.aip__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.aip__stat {
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
+  border-radius: 16px;
+  padding: 1.25rem 1.35rem;
+  transition: all 0.25s ease;
+}
+
+.aip__stat:hover {
+  background: color-mix(in srgb, var(--bg-surface) 80%, transparent);
+  border-color: color-mix(in srgb, var(--text-primary) 16%, transparent);
+  transform: translateY(-2px);
+}
+
+.aip__stat-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--text-secondary) 80%, transparent);
+  margin-bottom: 0.45rem;
+}
+
+.aip__stat-value {
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.aip__stat-value--accent {
+  color: var(--accent-glow);
+}
+
+.aip__stat-value--green {
+  color: #22c55e;
+}
+
+.aip__stat-value--amber {
+  color: #f59e0b;
+}
+
+.aip__stat-sub {
+  font-size: 0.68rem;
+  color: color-mix(in srgb, var(--text-secondary) 68%, transparent);
+  margin-top: 0.2rem;
+}
+
+.aip__section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.aip__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.aip__card {
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
+  border-radius: 16px;
+  padding: 1.35rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 1.5rem;
+  transition: all 0.25s ease;
+}
+
+.aip__card:hover {
+  border-color: color-mix(in srgb, var(--text-primary) 18%, transparent);
+  box-shadow: 0 8px 32px color-mix(in srgb, var(--bg-main) 40%, transparent);
+}
+
+.aip__card-info {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.aip__card-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  color: var(--bg-main);
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent-glow) 42%, transparent);
+}
+
+.aip__card-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aip__card-meta {
+  font-size: 0.72rem;
+  color: color-mix(in srgb, var(--text-secondary) 78%, transparent);
+  margin-top: 0.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.aip__score {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.aip__score-ring {
+  position: relative;
+  width: 52px;
+  height: 52px;
+}
+
+.aip__score-ring svg {
+  transform: rotate(-90deg);
+  width: 52px;
+  height: 52px;
+}
+
+.aip__score-ring-bg {
+  fill: none;
+  stroke: color-mix(in srgb, var(--text-primary) 12%, transparent);
+  stroke-width: 4;
+}
+
+.aip__score-ring-fg {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s ease;
+}
+
+.aip__score-ring-fg--green {
+  stroke: #22c55e;
+}
+
+.aip__score-ring-fg--yellow {
+  stroke: #f59e0b;
+}
+
+.aip__score-ring-fg--red {
+  stroke: #ef4444;
+}
+
+.aip__score-pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.aip__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 100px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(8px);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.aip__badge--passed {
+  background: color-mix(in srgb, #22c55e 14%, transparent);
+  color: #22c55e;
+  border: 1px solid color-mix(in srgb, #22c55e 32%, transparent);
+}
+
+.aip__badge--voicemail {
+  background: color-mix(in srgb, #f59e0b 14%, transparent);
+  color: #f59e0b;
+  border: 1px solid color-mix(in srgb, #f59e0b 32%, transparent);
+}
+
+.aip__badge--failed {
+  background: color-mix(in srgb, #ef4444 14%, transparent);
+  color: #ef4444;
+  border: 1px solid color-mix(in srgb, #ef4444 32%, transparent);
+}
+
+.aip__pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.aip__pulse--green {
+  background: #22c55e;
+  animation: aip-pulse-green 1.5s infinite;
+}
+
+.aip__pulse--yellow {
+  background: #f59e0b;
+  animation: aip-pulse-yellow 1.5s infinite;
+}
+
+.aip__pulse--red {
+  background: #ef4444;
+  animation: aip-pulse-red 1.5s infinite;
+}
+
+@keyframes aip-pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, #22c55e 50%, transparent); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+
+@keyframes aip-pulse-yellow {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, #f59e0b 50%, transparent); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+
+@keyframes aip-pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, #ef4444 50%, transparent); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+
+.aip__card-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.aip__pdf-btn {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent-glow) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-glow) 34%, transparent);
+  color: var(--accent-glow);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+}
+
+.aip__pdf-btn:hover {
+  background: color-mix(in srgb, var(--accent-glow) 20%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent-glow) 35%, transparent);
+  transform: scale(1.06);
+}
+
+.aip__modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg-main) 60%, transparent);
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1.5rem;
+}
+
+.aip__modal {
+  background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  backdrop-filter: blur(24px);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px color-mix(in srgb, var(--bg-main) 38%, transparent);
+}
+
+.aip__modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.35rem 1.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
+}
+
+.aip__modal-header h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.aip__modal-header p {
+  font-size: 0.72rem;
+  color: color-mix(in srgb, var(--text-secondary) 70%, transparent);
+  margin-top: 0.1rem;
+}
+
+.aip__modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: color-mix(in srgb, var(--text-secondary) 75%, transparent);
+  background: color-mix(in srgb, var(--bg-surface) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.aip__modal-close:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--bg-surface) 65%, transparent);
+  color: var(--text-primary);
+}
+
+.aip__modal-close:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.aip__modal-body {
+  padding: 1.5rem 1.75rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.aip__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.aip__field label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--text-secondary) 78%, transparent);
+}
+
+.aip__field input,
+.aip__field select {
+  width: 100%;
+  padding: 0.7rem 0.95rem;
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 12%, transparent);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.aip__field input::placeholder {
+  color: color-mix(in srgb, var(--text-secondary) 65%, transparent);
+}
+
+.aip__field input:focus,
+.aip__field select:focus {
+  border-color: color-mix(in srgb, var(--accent-glow) 60%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-glow) 20%, transparent);
+}
+
+.aip__field select option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.aip__field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.aip__field-autofilled input {
+  border-color: color-mix(in srgb, var(--accent-glow) 42%, transparent);
+  background: color-mix(in srgb, var(--accent-glow) 10%, var(--bg-surface) 90%);
+}
+
+.aip__autofill-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: var(--accent-glow);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-left: 0.4rem;
+}
+
+.aip__upload {
+  border: 2px dashed color-mix(in srgb, var(--text-primary) 18%, transparent);
+  border-radius: 14px;
+  padding: 1.35rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+}
+
+.aip__upload:hover {
+  border-color: color-mix(in srgb, var(--accent-glow) 45%, transparent);
+  background: color-mix(in srgb, var(--accent-glow) 8%, var(--bg-surface) 92%);
+}
+
+.aip__upload--active {
+  border-color: color-mix(in srgb, var(--accent-glow) 60%, transparent) !important;
+  background: color-mix(in srgb, var(--accent-glow) 12%, var(--bg-surface) 88%) !important;
+}
+
+.aip__upload-icon {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.aip__upload-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--text-secondary) 84%, transparent);
+}
+
+.aip__upload-hint {
+  font-size: 0.68rem;
+  color: color-mix(in srgb, var(--text-secondary) 65%, transparent);
+  margin-top: 0.2rem;
+}
+
+.aip__upload-file {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-glow);
+}
+
+.aip__upload-remove {
+  background: none;
+  border: none;
+  color: #ef4444;
+  font-size: 0.72rem;
+  cursor: pointer;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.aip__upload-remove:hover {
+  background: color-mix(in srgb, #ef4444 20%, transparent);
+}
+
+.aip__error {
+  border: 1px solid color-mix(in srgb, #ef4444 30%, transparent);
+  background: color-mix(in srgb, #ef4444 12%, transparent);
+  color: #ef4444;
+  font-size: 0.76rem;
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+}
+
+.aip__submit {
+  width: 100%;
+  padding: 0.85rem;
+  background: var(--accent-glow);
+  color: var(--bg-main);
+  font-size: 0.88rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent-glow) 35%, transparent);
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.aip__submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--accent-glow) 45%, transparent);
+}
+
+.aip__submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.aip__spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid color-mix(in srgb, var(--bg-main) 25%, transparent);
+  border-top-color: var(--bg-main);
+  border-radius: 50%;
+  display: inline-block;
+  animation: aip-spin 0.8s linear infinite;
+}
+
+@keyframes aip-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.aip__processing {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg-main) 82%, transparent);
+  backdrop-filter: blur(24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  gap: 1.5rem;
+}
+
+.aip__orb-container {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aip__orb {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--accent-glow) 34%, transparent), color-mix(in srgb, var(--accent-glow) 10%, transparent) 70%);
+  border: 2px solid color-mix(in srgb, var(--accent-glow) 30%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  animation: aip-orb-pulse 2.5s ease-in-out infinite;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--accent-glow) 25%, transparent);
+  z-index: 2;
+}
+
+@keyframes aip-orb-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 40px color-mix(in srgb, var(--accent-glow) 25%, transparent);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 64px color-mix(in srgb, var(--accent-glow) 40%, transparent);
+  }
+}
+
+.aip__ring {
+  position: absolute;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: transparent;
+}
+
+.aip__ring--1 {
+  width: 120px;
+  height: 120px;
+  border-width: 1.5px;
+  border-top-color: color-mix(in srgb, var(--accent-glow) 35%, transparent);
+  border-right-color: color-mix(in srgb, var(--accent-glow) 18%, transparent);
+  animation: aip-ring-spin 4s linear infinite;
+}
+
+.aip__ring--2 {
+  width: 148px;
+  height: 148px;
+  border-width: 1px;
+  border-bottom-color: color-mix(in srgb, var(--accent-glow) 24%, transparent);
+  border-left-color: color-mix(in srgb, var(--accent-glow) 12%, transparent);
+  animation: aip-ring-spin 6s linear infinite reverse;
+}
+
+.aip__ring--3 {
+  width: 160px;
+  height: 160px;
+  border-width: 1px;
+  border-top-color: color-mix(in srgb, var(--accent-glow) 16%, transparent);
+  animation: aip-ring-spin 8s linear infinite;
+}
+
+.aip__soundwave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 32px;
+}
+
+.aip__soundwave-bar {
+  width: 3px;
+  border-radius: 100px;
+  background: linear-gradient(to top, color-mix(in srgb, var(--accent-glow) 75%, transparent), color-mix(in srgb, var(--accent-glow) 35%, var(--text-primary) 65%));
+  animation: aip-wave 1.2s ease-in-out infinite;
+}
+
+@keyframes aip-wave {
+  0%, 100% { height: 8px; opacity: 0.4; }
+  50% { height: 28px; opacity: 1; }
+}
+
+@keyframes aip-ring-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.aip__proc-info {
+  text-align: center;
+  max-width: 400px;
+}
+
+.aip__proc-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.3rem;
+}
+
+.aip__proc-candidate {
+  font-size: 0.82rem;
+  color: color-mix(in srgb, var(--text-secondary) 82%, transparent);
+  margin-bottom: 1.25rem;
+}
+
+.aip__proc-candidate span {
+  color: var(--accent-glow);
+  font-weight: 600;
+}
+
+.aip__proc-status {
+  font-size: 0.88rem;
+  color: var(--accent-glow);
+  font-weight: 600;
+  min-height: 1.5em;
+  letter-spacing: -0.01em;
+}
+
+.aip__proc-timer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  color: color-mix(in srgb, var(--text-secondary) 75%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+.aip__proc-track {
+  width: 260px;
+  height: 3px;
+  border-radius: 100px;
+  background: color-mix(in srgb, var(--text-primary) 12%, transparent);
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.aip__proc-track-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent-glow) 90%, transparent), color-mix(in srgb, var(--accent-glow) 50%, var(--text-primary) 50%));
+  transition: width 1s linear;
+}
+
+.aip__proc-phases {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.aip__proc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text-primary) 16%, transparent);
+  transition: all 0.4s ease;
+}
+
+.aip__proc-dot--active {
+  background: var(--accent-glow);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent-glow) 50%, transparent);
+}
+
+.aip__proc-dot--done {
+  background: color-mix(in srgb, var(--accent-glow) 72%, #22c55e 28%);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--accent-glow) 35%, transparent);
+}
+
+.aip__pdf-overlay {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg-main) 72%, transparent);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 2rem;
+}
+
+.aip__pdf-modal {
+  background: color-mix(in srgb, var(--bg-surface) 95%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 800px;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 80px color-mix(in srgb, var(--bg-main) 35%, transparent);
+}
+
+.aip__pdf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
+}
+
+.aip__pdf-header h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.aip__pdf-header span {
+  font-size: 0.72rem;
+  color: color-mix(in srgb, var(--text-secondary) 72%, transparent);
+}
+
+.aip__pdf-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: color-mix(in srgb, var(--text-secondary) 76%, transparent);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.aip__pdf-body iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+.aip__pdf-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.aip__pdf-empty-icon {
+  font-size: 2.5rem;
+}
+
+.aip__pdf-empty-meta {
+  font-size: 0.72rem;
+  opacity: 0.7;
+}
+
+.aip__empty {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: color-mix(in srgb, var(--text-secondary) 75%, transparent);
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
+  border-radius: 14px;
+}
+
+.aip__empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.aip__empty p {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .aip__card {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .aip__score,
+  .aip__card-actions {
+    justify-self: start;
+  }
+
+  .aip__field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .aip__header {
+    flex-direction: column;
+  }
+
+  .aip__stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .aip__modal {
+    max-width: 100%;
+  }
+
+  .aip__pdf-modal {
+    max-width: 100%;
+    height: 70vh;
+  }
+}
